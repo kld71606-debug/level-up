@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="LEVEL UP — تعلّم البرمجة خطوة بخطوة عبر 23 مساراً تعليمياً.">
-  <title>LEVEL UP — أكاديمية البرمجة</title>
+  <meta name="theme-color" content="#050817">
+  <meta name="description" content="LEVEL UP COSMOS — أكاديمية تعلم تختار فيها مجالك بنفسك: البرمجة واللغات والرياضيات والعلوم والتصميم والذكاء الاصطناعي ومهارات المستقبل.">
+  <title>LEVEL UP COSMOS — تعلّم عالمك بطريقتك</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="academy-pro.css">
+  <link rel="stylesheet" href="cosmos.css">
+  <link rel="stylesheet" href="universe.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -18,7 +20,7 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#dashboard" aria-label="LEVEL UP home">
         <span class="brand-mark"><span>↗</span></span>
-        <span class="brand-name">LEVEL<span>UP</span><small>YOUR NEXT CHAPTER</small></span>
+        <span class="brand-name">LEVEL<span>UP</span><small>✦ COSMIC ACADEMY</small></span>
       </a>
       <div class="profile-mini">
         <div class="avatar" id="avatarInitial">L</div>
@@ -28,7 +30,8 @@
       <div class="nav-label" data-i18n="workspace">مساحة العمل</div>
       <nav class="nav-list" aria-label="التنقل الرئيسي">
         <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="overview">نظرة عامة</span><kbd>01</kbd></button>
-        <button class="nav-item" data-view="learn"><span class="nav-icon">⌘</span><span data-i18n="learn">أكاديمية البرمجة</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="explore"><span class="nav-icon">✧</span><span data-i18n="explore">استكشف المجالات</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="learn"><span class="nav-icon">⌘</span><span data-i18n="learn">أكاديمية البرمجة</span><kbd>03</kbd></button>
         <button class="nav-item" data-view="skills"><span class="nav-icon">◇</span><span data-i18n="mySkills">مهاراتي</span><kbd>03</kbd></button>
         <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span><span data-i18n="tasks">المهام</span><kbd>04</kbd></button>
         <button class="nav-item" data-view="achievements"><span class="nav-icon">♛</span><span data-i18n="achievements">الإنجازات</span><kbd>05</kbd></button>
@@ -36,7 +39,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-tip"><div class="tip-spark">✦</div><strong data-i18n="smallSteps">خطوات صغيرة، نتائج كبيرة.</strong><p data-i18n="tipText">استمر اليوم، واشكر نفسك غدًا.</p></div>
         <button class="nav-item settings-link" id="settingsBtn"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
-        <div class="sidebar-footer">LEVEL UP <span>•</span> V3.0</div>
+        <div class="sidebar-footer">LEVEL UP <span>•</span> COSMOS 4.0</div>
       </div>
     </aside>
 
@@ -53,14 +56,14 @@
 
       <section class="view active" id="dashboardView">
         <div class="welcome-row">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourJourney">رحلتك تبدأ من هنا</span></div><h1><span data-i18n="welcome">أهلاً بعودتك،</span> <span class="gradient-text" id="welcomeName">البطل</span> <span class="wave">✦</span></h1><p class="subtitle" data-i18n="welcomeSub">كل إنجاز صغير يقرّبك من النسخة التي تطمح إليها.</p></div>
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourJourney">تم تفعيل بوابة التعلم</span></div><h1><span data-i18n="welcome">أهلاً بعودتك،</span> <span class="gradient-text" id="welcomeName">البطل</span> <span class="wave">✦</span></h1><p class="subtitle" data-i18n="welcomeSub">استعد للإقلاع: افهم الفكرة، اكتب الكود، اختبر نفسك، وابنِ شيئاً حقيقياً.</p></div>
           <button class="primary-button" id="addTaskTop"><span>＋</span><span data-i18n="addTask">أضف مهمة</span></button>
         </div>
 
         <div class="hero-card">
           <div class="hero-orb orb-a"></div><div class="hero-orb orb-b"></div><div class="hero-grid"></div>
           <div class="hero-content">
-            <div class="hero-topline"><span class="season-tag"><span>✦</span> <span data-i18n="yourProgress">تقدمك الحالي</span></span><span class="rank-label" id="rankLabel">ROOKIE / I</span></div>
+            <div class="hero-topline"><span class="season-tag"><span>✦</span> <span data-i18n="yourProgress">مهمتك الفضائية الحالية</span></span><span class="rank-label" id="rankLabel">ROOKIE / I</span></div>
             <div class="hero-main">
               <div class="level-copy"><span class="muted-uppercase" data-i18n="currentLevel">مستواك الحالي</span><div class="level-number"><span data-i18n="level">مستوى</span> <strong id="levelNumber">01</strong></div><p id="levelDescription" data-i18n="rookie">بداية رائعة. واصل التقدم!</p></div>
               <div class="level-emblem"><div class="emblem-ring"><div class="emblem-inner"><span>✦</span><b id="emblemLevel">01</b></div></div><span data-i18n="rookieRank">مبتدئ</span></div>
@@ -89,6 +92,23 @@
           </section>
         </div>
         <footer class="main-footer"><span>© 2026 LEVEL UP</span><span data-i18n="footerQuote">اصنع نسختك القادمة، خطوة بخطوة.</span></footer>
+      </section>
+
+      <section class="view universe-view" id="exploreView">
+        <div class="page-heading universe-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-universe="eyebrow">YOUR NEXT FRONTIER</span></div><h1 data-universe="title">اختر المجال الذي يحمّسك</h1><p class="subtitle" data-universe="subtitle">لا يوجد مسار إجباري. اختر ما تريد تعلمه، وابدأ من مستواك.</p></div>
+          <div class="universe-choice-pill"><span>✦</span><span data-universe="choiceLabel">اختيارك هو البداية</span></div>
+        </div>
+        <section class="universe-hero">
+          <div class="universe-nebula nebula-a"></div><div class="universe-nebula nebula-b"></div>
+          <div class="universe-hero-copy"><span class="universe-kicker" data-universe="heroKicker">LEVEL UP · COSMIC LEARNING</span><h2 data-universe="heroTitle">عالَم كامل من المعرفة،<br>وأنت تختار وجهتك.</h2><p data-universe="heroText">برمجة، لغات، علوم، إبداع، وتقنيات. افتح أي مجال، اختر دورة، وتعلّم خطوة بخطوة بدون أن نفرض عليك مساراً واحداً.</p><div class="universe-hero-meta"><span>✦ <b id="universeCategoryCount">19</b> <span data-universe="fieldsLabel">مجالاً</span></span><span>↗ <b id="universeCourseCount">43</b> <span data-universe="coursesLabel">دورة ومساراً</span></span><span>◈ <b id="universeLessonCount">376</b> <span data-universe="lessonLabel">درساً</span></span><span>◷ <span data-universe="selfPaced">تعلّم على راحتك</span></span></div></div>
+          <div class="universe-planet-system" aria-hidden="true"><div class="planet-orbit orbit-one"></div><div class="planet-orbit orbit-two"></div><div class="planet-core"><span>LEVEL</span><b>UP</b><i>✦</i></div><span class="planet-moon moon-one"></span><span class="planet-moon moon-two"></span></div>
+        </section>
+        <div class="universe-toolbar"><label class="universe-search"><span>⌕</span><input id="universeSearch" type="search" placeholder="ابحث عن مجال أو موضوع..." data-universe-placeholder="search"><kbd>⌕</kbd></label><div class="universe-filters" id="universeFilters"><button class="active" data-universe-filter="all" data-universe="allFilter">الكل</button><button data-universe-filter="technology" data-universe="techFilter">التقنية</button><button data-universe-filter="academic" data-universe="academicFilter">المواد الدراسية</button><button data-universe-filter="creative" data-universe="creativeFilter">الإبداع</button><button data-universe-filter="life" data-universe="lifeFilter">مهارات الحياة</button></div></div>
+        <div id="universeCatalog" class="universe-catalog"></div>
+        <div id="universeCategoryPage" class="universe-inner-page hidden"></div>
+        <div id="universeCoursePage" class="universe-inner-page hidden"></div>
+        <div class="universe-footnote"><span>ⓘ</span><p data-universe="footnote">تختار المجال والدورة بنفسك. تقدمك يُحفظ في هذا المتصفح فقط، ولا تحتاج إلى إكمال كل المجالات.</p></div>
       </section>
 
       <section class="view academy-view" id="learnView">
@@ -168,5 +188,7 @@
   </div>
   <script src="app.js"></script>
   <script src="academy-pro.js"></script>
+  <script src="universe-content.js"></script>
+  <script src="universe.js"></script>
 </body>
 </html>

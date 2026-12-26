@@ -1,6 +1,6 @@
 'use strict';
 
-/* LEVEL UP Academy PRO — structured learning tracks for 23 languages.
+/* LEVEL UP COSMIC ACADEMY — guided learning for 23 programming languages.
    Progress is local to this browser. Code examples are instructional; only selected
    languages can execute in the static browser lab. */
 (() => {
@@ -18,6 +18,8 @@
     passed: previous.passed && typeof previous.passed === 'object' ? previous.passed : {},
     projects: previous.projects && typeof previous.projects === 'object' ? previous.projects : {},
     notes: previous.notes && typeof previous.notes === 'object' ? previous.notes : {},
+    solutions: previous.solutions && typeof previous.solutions === 'object' ? previous.solutions : {},
+    reviewed: previous.reviewed && typeof previous.reviewed === 'object' ? previous.reviewed : {},
     filter: 'all', search: ''
   };
   const isEnglish = () => document.documentElement.lang === 'en';
@@ -303,15 +305,106 @@
   const isDone = (index, id=state.language) => completedFor(id).includes(index);
   const percent = (id) => Math.round(completedFor(id).length / topics.length * 100);
   const lessonSample = (course, topic) => course.s[topic.key] || course.s.output;
+  const lessonKey = (courseId, lessonIndex) => `${courseId}_${lessonIndex}`;
+  const reviewItems = [
+    ['explain', 'أستطيع شرح الفكرة بكلماتي دون نسخ الشرح.'],
+    ['predict', 'توقعت نتيجة المثال وفسّرت سببها.'],
+    ['modify', 'كتبت تعديلاً بنفسي وفهمت أثره.']
+  ];
+  const practiceReady = () => {
+    const key = lessonKey(state.language, state.lesson);
+    const solution = String(state.solutions[key] || '').trim();
+    const checks = Array.isArray(state.reviewed[key]) ? state.reviewed[key] : [];
+    return solution.length >= 12 && reviewItems.every(([id]) => checks.includes(id));
+  };
+  const teachingGuide = (topic) => ({
+    start: {
+      analogy: 'تخيّل أنك تعطي روبوتاً تعليمات للوصول إلى غرفة. يحتاج الروبوت إلى تعليمات دقيقة وأداة تنفذها ومكان ترى فيه النتيجة.',
+      steps: ['اختر بيئة اللغة المناسبة.', 'أنشئ ملفاً بالامتداد الصحيح.', 'اكتب أصغر برنامج ممكن.', 'شغّله واقرأ الناتج أو رسالة الخطأ.'],
+      pitfall: 'الخلط بين كتابة الكود وتشغيله. حفظ الملف لا يعني أن البرنامج قد نُفّذ.',
+      challenge: 'اكتب برنامجاً يعرض اسمك ورسالة ترحيب، ثم غيّر الرسالة وشغّل البرنامج مرة أخرى.'
+    },
+    syntax: {
+      analogy: 'قواعد اللغة تشبه قواعد المرور: الكلمات هي التعليمات، وعلامات الترقيم تحدد أين تبدأ الكتل وأين تنتهي.',
+      steps: ['لاحظ الكلمات المحجوزة.', 'حدد طريقة فتح وإغلاق الكتل.', 'تعرف على علامات نهاية الجملة.', 'اقرأ رسالة الخطأ وحدد السطر الذي تشير إليه.'],
+      pitfall: 'نسخ صياغة من لغة أخرى. الأقواس والفواصل والمسافات تختلف من لغة إلى أخرى.',
+      challenge: 'أضف تعليقاً يشرح هدف المثال، ثم قسّم سطراً طويلاً إلى أسطر أو كتل أوضح.'
+    },
+    variables: {
+      analogy: 'المتغير مثل صندوق له اسم. تضع داخله قيمة وتعود إليها لاحقاً بدلاً من تكرار القيمة في كل مكان.',
+      steps: ['اختر اسماً يشرح المعنى.', 'حدد نوع القيمة أو دع اللغة تستنتجه.', 'أعط المتغير قيمة أولية.', 'استخدم القيمة في عملية أو اطبعها.'],
+      pitfall: 'اختيار نوع غير مناسب أو الاعتقاد أن كل اللغات تتعامل مع الأنواع بالطريقة نفسها.',
+      challenge: 'أنشئ متغيراً للاسم وآخر للعمر وآخر لدرجة اختبار، ثم اعرضها في جملة مفهومة.'
+    },
+    input: {
+      analogy: 'الإدخال هو سؤال تسأله للبرنامج، والإخراج هو الرد الذي يقدمه لك بعد معالجة الإجابة.',
+      steps: ['حدد ما الذي يحتاج البرنامج إلى معرفته.', 'اقرأ القيمة من المصدر.', 'تحقق من أنها موجودة وبالشكل الصحيح.', 'اعرض النتيجة المناسبة.'],
+      pitfall: 'اعتبار كل إدخال صحيحاً. المستخدم قد يترك الحقل فارغاً أو يدخل نصاً بدلاً من رقم.',
+      challenge: 'اطلب من المستخدم قيمة، ثم تحقق من أنها صالحة قبل استخدامها في عملية حسابية.'
+    },
+    operators: {
+      analogy: 'العوامل مثل أدوات الرياضيات والمنطق. كل عامل يأخذ قيمة أو أكثر وينتج قيمة جديدة.',
+      steps: ['حدد القيم الداخلة في التعبير.', 'حدد العملية الحسابية أو المقارنة.', 'انتبه لترتيب تنفيذ العمليات.', 'اختبر النتيجة بحساب يدوي.'],
+      pitfall: 'الخلط بين = للإسناد و== للمقارنة في اللغات التي تستخدم كليهما، أو نسيان أولوية العمليات.',
+      challenge: 'احسب مجموع ثلاث قيم، ثم أنشئ مقارنة تحدد هل المجموع أكبر من حد تختاره.'
+    },
+    conditions: {
+      analogy: 'الشرط مثل مفترق طريق: إذا تحقق الشرط يسلك البرنامج طريقاً، وإذا لم يتحقق يسلك طريقاً آخر.',
+      steps: ['اكتب سؤالاً يمكن أن تكون إجابته صحيحة أو خاطئة.', 'حدد ما يحدث عند تحقق الشرط.', 'حدد البديل عند عدم تحققه.', 'اختبر القيمة الحدية والقيم القريبة منها.'],
+      pitfall: 'نسيان حالة الحد الفاصل؛ جرّب القيمة نفسها عند الحد وليس أقل منها وأكبر منها فقط.',
+      challenge: 'اكتب برنامجاً يصنف الدرجة إلى ناجح أو يحتاج إلى مراجعة، واختبر 49 و50 و51.'
+    },
+    loops: {
+      analogy: 'الحلقة مثل تعليمات تكرار مهمة يومية. بدلاً من كتابة المهمة خمس مرات، تكتب قاعدة واحدة تحدد متى تتكرر.',
+      steps: ['حدد نقطة البداية.', 'حدد شرط التوقف.', 'حدد ما الذي يتغير في كل دورة.', 'تتبع أول دورة وآخر دورة.'],
+      pitfall: 'حلقة لا تنتهي لأن قيمة التقدم لا تتغير أو لأن شرط التوقف مكتوب بشكل خاطئ.',
+      challenge: 'اطبع الأرقام من 1 إلى 10، ثم عدّل الحلقة لتطبع الأعداد الزوجية فقط.'
+    },
+    functions: {
+      analogy: 'الدالة آلة صغيرة لها اسم ومدخلات، تنفذ مهمة محددة وقد تعيد نتيجة يمكنك استخدامها لاحقاً.',
+      steps: ['اختر مهمة واحدة واضحة.', 'حدد المدخلات التي تحتاجها.', 'اكتب خطوات المهمة داخل الدالة.', 'أعد النتيجة عند الحاجة ثم اختبر أكثر من حالة.'],
+      pitfall: 'خلط الطباعة بإرجاع القيمة. عرض النتيجة للمستخدم ليس دائماً مثل إرجاعها إلى الجزء الذي استدعى الدالة.',
+      challenge: 'اكتب دالة تستقبل رقمين وتعيد الأكبر منهما، ثم اختبرها بأرقام مختلفة.'
+    },
+    collections: {
+      analogy: 'بنية البيانات مثل رف منظم: بدلاً من حفظ كل عنصر في متغير منفصل، تجمع العناصر بطريقة تسهّل الوصول إليها.',
+      steps: ['حدد هل تحتاج ترتيباً أم مفاتيح أم قيماً فريدة.', 'اختر البنية المناسبة في لغتك.', 'أضف عناصر.', 'اقرأ عنصراً وعدّله أو ابحث عنه.'],
+      pitfall: 'افتراض أن الفهرسة تبدأ من الصفر في كل اللغات؛ Lua وMATLAB وFortran تبدأ غالباً من الواحد في الاستخدام المعتاد.',
+      challenge: 'أنشئ مجموعة من خمس درجات، ثم اعرض أول درجة وأعلى درجة ومتوسط الدرجات.'
+    },
+    modularity: {
+      analogy: 'المشروع الكبير مثل سفينة فضائية: تقسيمها إلى أنظمة صغيرة يجعل فحص كل جزء وإصلاحه أسهل.',
+      steps: ['حدد مسؤوليات البرنامج.', 'افصل البيانات عن الواجهة والمنطق قدر الإمكان.', 'ضع الدوال المرتبطة في وحدة واحدة.', 'وثّق طريقة استخدام كل وحدة.'],
+      pitfall: 'إنشاء ملفات كثيرة دون حدود واضحة للمسؤوليات؛ التقسيم الجيد يقلل التعقيد ولا يزيده.',
+      challenge: 'خذ مثالاً من درس سابق وحدد دالة واحدة يمكن نقلها إلى ملف أو وحدة مستقلة.'
+    },
+    debugging: {
+      analogy: 'تصحيح الأخطاء مثل التحقيق العلمي: لا تخمّن السبب، بل اجمع دليلاً من المدخلات والقيم الوسيطة ورسائل الخطأ.',
+      steps: ['أعد إنتاج المشكلة.', 'حدد النتيجة المتوقعة والفعلية.', 'افحص القيم قبل السطر الذي يفشل.', 'غيّر سبباً واحداً ثم أعد الاختبار.'],
+      pitfall: 'تغيير عدة أسطر مرة واحدة؛ عندها يصعب معرفة أي تغيير أصلح المشكلة أو سبب مشكلة جديدة.',
+      challenge: 'ضع خطأً بسيطاً في المثال مثل قيمة غير صحيحة، ثم اكتشفه باستخدام الطباعة أو أداة التصحيح.'
+    },
+    testing: {
+      analogy: 'الاختبار مثل قائمة فحص قبل إطلاق مركبة: لا يكفي أن تعمل مرة واحدة؛ يجب أن تعمل في الحالات المتوقعة والحدية.',
+      steps: ['اكتب ما يجب أن يفعله البرنامج.', 'حدد مدخلاً ونتيجة متوقعة.', 'اختبر حالة عادية وحالة حدية ومدخلاً غير صالح.', 'سجّل النتائج وأصلح السبب.'],
+      pitfall: 'اختبار الحالة السهلة فقط. الأخطاء تظهر كثيراً عند القيم الفارغة والصفر والحد الأعلى.',
+      challenge: 'اكتب ثلاث حالات اختبار لدالة الجمع أو التصنيف، مع النتيجة المتوقعة لكل حالة.'
+    }
+  })[topic.id] || {
+    analogy: 'حوّل الفكرة إلى خطوات صغيرة يمكن تنفيذها ومراجعتها.',
+    steps: ['حدد المطلوب.', 'حدد البيانات.', 'اكتب خطوات الحل.', 'اختبر النتيجة.'],
+    pitfall: 'الانتقال إلى كتابة الكود قبل فهم المطلوب.',
+    challenge: 'اكتب مثالاً صغيراً يوضح المفهوم ثم اشرح لماذا يعمل.'
+  };
 
   function shell() {
     root.innerHTML = `
       <div class="pro-academy">
         <div class="pro-heading">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span><span>LEVEL UP ACADEMY</span></div><h1>${tr('أكاديمية البرمجة','Programming Academy')}</h1><p class="subtitle">${tr('منهج منظم يعلّمك التفكير البرمجي، أساسيات كل لغة، والتطبيق بمشاريع حقيقية.','A structured curriculum for computational thinking, language fundamentals, and real projects.')}</p></div>
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span>LEVEL UP // COSMIC ACADEMY</span></div><h1>${tr('أكاديمية البرمجة','Programming Academy')}</h1><p class="subtitle">${tr('منهج منظم يعلّمك التفكير البرمجي، أساسيات كل لغة، والتطبيق بمشاريع حقيقية.','A structured curriculum for computational thinking, language fundamentals, and real projects.')}</p></div>
           <div class="pro-global-progress"><strong id="proTotalDone">0</strong><span>${tr('درس مكتمل من أصل','lessons completed out of')} ${allLessons}</span><div class="pro-progress-track"><i id="proTotalBar"></i></div></div>
         </div>
-        <div class="pro-banner"><div><span class="pro-banner-kicker">${tr('تعلم على مراحل','LEARN STEP BY STEP')}</span><h2>${tr('لا تتعلم حفظ الأوامر. تعلّم كيف تحل المشكلات.','Do not memorize commands. Learn how to solve problems.')}</h2><p>${tr('اختر لغة واحدة، افهم الأساسيات، ثم انتقل إلى بناء مشاريع واختبارها. إتقان لغة واحدة أفضل من تشتت الانتباه بين لغات كثيرة.','Choose one language, understand its foundations, then build and test projects. Mastering one language is better than splitting your attention across many.')}</p></div><div class="pro-banner-badge"><b>23</b><span>${tr('مساراً تعليمياً','learning paths')}</span></div></div>
+        <div class="pro-banner"><div><span class="pro-banner-kicker">${tr('تعلم على مراحل','LEARN STEP BY STEP')}</span><h2>${tr('مهمتك القادمة: افهم كيف يفكر الحاسوب.','YOUR NEXT MISSION: THINK LIKE A COMPUTER.')}</h2><p>${tr('من أول متغير إلى مشروعك الأول: دروس تشرح الفكرة، تفكك الكود، تعطيك تحدياً، ثم تختبر فهمك. لا تحفظ الأوامر فقط؛ تعلّم لماذا تعمل.','From your first variable to your first project: understand the idea, read the code, solve a challenge, and check your understanding. Learn why it works, not just what to type.')}</p></div><div class="pro-banner-badge"><b>23</b><span>${tr('كوكباً تعليمياً','learning worlds')}</span></div></div>
         <div class="pro-stats"><article><span>${tr('المسارات','PATHS')}</span><strong>23</strong><small>${tr('لغة وتقنية','languages and tools')}</small></article><article><span>${tr('دروس المنهج','CURRICULUM')}</span><strong>${allLessons}</strong><small>${tr('درساً منظماً','structured lessons')}</small></article><article><span>${tr('دروسك المكتملة','COMPLETED')}</span><strong id="proStatDone">0</strong><small>${tr('محفوظة على هذا الجهاز','saved on this device')}</small></article><article><span>${tr('المسار الحالي','CURRENT PATH')}</span><strong id="proStatCurrent">Python</strong><small id="proStatCurrentPct">0% ${tr('مكتمل','complete')}</small></article></div>
         <div class="pro-layout">
           <aside class="pro-catalog panel">
@@ -323,10 +416,11 @@
           </aside>
           <div class="pro-main-column">
             <section class="pro-course-card panel" id="proCourseHeader"></section>
-            <div class="pro-tabs" id="proTabs"><button class="active" data-tab="lessons">${tr('المنهج والدروس','Curriculum')}</button><button data-tab="projects">${tr('المشاريع','Projects')}</button><button data-tab="glossary">${tr('قاموس البرمجة','Glossary')}</button></div>
+            <div class="pro-tabs" id="proTabs"><button class="active" data-tab="lessons">${tr('المنهج والدروس','Curriculum')}</button><button data-tab="projects">${tr('المشاريع','Projects')}</button><button data-tab="glossary">${tr('قاموس البرمجة','Glossary')}</button><button data-tab="roadmap">${tr('خارطة التعلم','Learning map')}</button></div>
             <section id="proLessonsTab" class="pro-content-grid"><div class="pro-outline panel"><div class="pro-section-heading"><div><span class="section-kicker">${tr('خطتك التعليمية','YOUR LEARNING PLAN')}</span><h2>${tr('منهج المسار','Course curriculum')}</h2></div><span class="panel-count" id="proLessonCount">12</span></div><div id="proLessonList" class="pro-lesson-list"></div></div><div class="pro-lesson-detail panel" id="proLessonDetail"></div></section>
             <section id="proProjectsTab" class="pro-extra-tab hidden"><div id="proProjects"></div></section>
             <section id="proGlossaryTab" class="pro-extra-tab hidden"><div id="proGlossary"></div></section>
+            <section id="proRoadmapTab" class="pro-extra-tab hidden"><div id="proRoadmap"></div></section>
             <div class="pro-runtime-note" id="proRuntimeNote"></div>
           </div>
         </div>
@@ -389,7 +483,9 @@
     const quizChoices = topic.choices[isEnglish()?1:0];
     const quizOrder = [0,1,2].map(offset => (offset + state.lesson) % 3);
     const explainer = lessonExplanation(c, topic);
-    $('proLessonDetail').innerHTML = `<div class="pro-detail-top"><div><span class="section-kicker">${tr('الدرس','LESSON')} ${String(state.lesson+1).padStart(2,'0')} / 12</span><h2>${isEnglish()?topic.title[1]:topic.title[0]}</h2><p>${isEnglish()?topic.goal[1]:topic.goal[0]}</p></div><span class="pro-detail-state ${done?'done':''}">${done?tr('مكتمل','Completed'):tr('قيد التعلم','In progress')}</span></div><div class="pro-objective"><b>${tr('هدف الدرس','LEARNING GOAL')}</b><p>${isEnglish()?topic.goal[1]:topic.goal[0]}</p></div><div class="pro-explain-block"><h3>${tr('افهم الفكرة','Understand the idea')}</h3><p>${isEnglish()?topic.concept[1]:topic.concept[0]}</p><p>${esc(explainer)}</p>${note?`<div class="pro-language-tip"><b>${tr('انتبه:','NOTE:')}</b> ${note}</div>`:''}</div><div class="pro-example-block"><div class="pro-block-heading"><div><span class="section-kicker">${tr('مثال بلغة','EXAMPLE IN')} ${esc(c.name)}</span><h3>${tr('اقرأ المثال وافهمه','Read and understand the example')}</h3></div><button class="pro-copy-code" data-copy-code="${esc(topic.key)}">${tr('نسخ الكود','Copy code')}</button></div><pre class="pro-code-sample" dir="ltr"><code>${esc(code)}</code></pre><p class="pro-code-caption">${isEnglish()?'This is a learning example. Read it line by line, predict the result, then run it in the language’s own environment.':'هذا مثال تعليمي. اقرأه سطراً سطراً، وتوقع النتيجة، ثم شغّله في بيئة اللغة نفسها.'}</p><div class="pro-code-walkthrough"><b>${tr('كيف تقرأ المثال؟','HOW TO READ THE EXAMPLE')}</b><p>${codeWalkthrough(topic)}</p></div></div><div class="pro-exercise"><div class="pro-exercise-heading"><span>✦</span><div><h3>${tr('تطبيقك بنفسك','Your own exercise')}</h3><small>${tr('لا تنسخ المثال كما هو؛ غيّره لتثبت أنك فهمته.','Do not just copy the example; modify it to prove you understand.')}</small></div></div><p>${isEnglish()?topic.goal[1]:topic.goal[0]}</p><div class="pro-exercise-task">${whyLines}</div><label>${tr('اكتب ملاحظتك أو خطتك للحل (اختياري)','Write your solution idea or notes (optional)')}<textarea class="pro-notes" id="proLessonNotes" rows="3" placeholder="${tr('ما الذي ستغيّره؟ وما النتيجة التي تتوقعها؟','What will you change, and what result do you expect?')}"></textarea></label><label class="pro-attempt-toggle"><input type="checkbox" id="proAttempted" ${practiced?'checked':''}><span>${tr('جرّبت تنفيذ التحدي أو كتبت محاولة للحل.','I tried the exercise or wrote an attempt at the solution.')}</span></label></div><div class="pro-quiz"><div class="pro-quiz-title"><span>?</span><div><h3>${tr('اختبر فهمك','Check your understanding')}</h3><small>${tr('أجب لتتأكد من فهم المفهوم قبل اعتماد الدرس.','Answer to check your understanding before completing the lesson.')}</small></div></div><p>${isEnglish()?topic.quiz[1]:topic.quiz[0]}</p><div class="pro-quiz-choices">${quizOrder.map((originalIndex,displayIndex)=>`<button class="pro-quiz-option" data-choice="${originalIndex}"><b>${String.fromCharCode(65+displayIndex)}</b><span>${esc(quizChoices[originalIndex])}</span></button>`).join('')}</div><div class="pro-quiz-feedback" id="proQuizFeedback"></div><button class="pro-check-answer" id="proCheckAnswer">${tr('تحقق من الإجابة','Check answer')}</button></div><div class="pro-lesson-footer"><button class="pro-prev" id="proPrev" ${state.lesson===0?'disabled':''}>${tr('الدرس السابق','Previous lesson')}</button><div><button class="pro-complete" id="proComplete" ${passed&&practiced||done?'':'disabled'}>${done?tr('✓ تم إكمال الدرس','✓ Lesson completed'):tr('اعتماد الدرس كمكتمل','Mark lesson complete')}</button><button class="pro-next" id="proNext">${state.lesson===topics.length-1?tr('عرض المشاريع','View projects'):tr('الدرس التالي','Next lesson')} ←</button></div></div>`;
+    $('proLessonDetail').innerHTML = `<div class="pro-detail-top"><div><span class="section-kicker">${tr('الدرس','LESSON')} ${String(state.lesson+1).padStart(2,'0')} / 12</span><h2>${isEnglish()?topic.title[1]:topic.title[0]}</h2><p>${isEnglish()?topic.goal[1]:topic.goal[0]}</p></div><span class="pro-detail-state ${done?'done':''}">${done?tr('مكتمل','Completed'):tr('قيد التعلم','In progress')}</span></div><div class="pro-objective"><b>${tr('هدف الدرس','LEARNING GOAL')}</b><p>${isEnglish()?topic.goal[1]:topic.goal[0]}</p></div><div class="pro-explain-block"><h3>${tr('افهم الفكرة','Understand the idea')}</h3><p>${isEnglish()?topic.concept[1]:topic.concept[0]}</p><p>${esc(explainer)}</p>${note?`<div class="pro-language-tip"><b>${tr('انتبه:','NOTE:')}</b> ${note}</div>`:''}</div><div class="pro-example-block"><div class="pro-block-heading"><div><span class="section-kicker">${tr('مثال بلغة','EXAMPLE IN')} ${esc(c.name)}</span><h3>${tr('اقرأ المثال وافهمه','Read and understand the example')}</h3></div><button class="pro-copy-code" data-copy-code="${esc(topic.key)}">${tr('نسخ الكود','Copy code')}</button></div><pre class="pro-code-sample" dir="ltr"><code>${esc(code)}</code></pre><p class="pro-code-caption">${isEnglish()?'This is a learning example. Read it line by line, predict the result, then run it in the language’s own environment.':'هذا مثال تعليمي. اقرأه سطراً سطراً، وتوقع النتيجة، ثم شغّله في بيئة اللغة نفسها.'}</p><div class="pro-code-walkthrough"><b>${tr('كيف تقرأ المثال؟','HOW TO READ THE EXAMPLE')}</b><p>${codeWalkthrough(topic)}</p></div></div><div class="cosmic-deep-dive"><article><span>01 · ${tr('من الحياة إلى الكود','REAL WORLD')}</span><h3>${tr('تخيّلها بهذه الطريقة','Imagine it this way')}</h3><p>${esc(teachingGuide(topic).analogy)}</p></article><article><span>02 · ${tr('طريقة التفكير','THINKING STEPS')}</span><h3>${tr('حلّها خطوة خطوة','Solve it step by step')}</h3><ol>${teachingGuide(topic).steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article><article><span>03 · ${tr('انتبه للخطأ','COMMON TRAP')}</span><h3>${tr('خطأ يقع فيه المبتدئون','A common beginner mistake')}</h3><p>${esc(teachingGuide(topic).pitfall)}</p></article></div><div class="pro-exercise"><div class="pro-exercise-heading"><span>✦</span><div><h3>${tr('تطبيقك بنفسك','Your own exercise')}</h3><small>${tr('لا تنسخ المثال كما هو؛ غيّره لتثبت أنك فهمته.','Do not just copy the example; modify it to prove you understand.')}</small></div></div><p>${isEnglish()?topic.goal[1]:topic.goal[0]}</p><div class="pro-exercise-task"><b>${tr('مهمتك الآن','YOUR MISSION')}</b><br>${esc(teachingGuide(topic).challenge)}<br><br><b>${tr('تلميح','HINT')}</b><br>${whyLines}</div><label>${tr('اكتب محاولتك البرمجية هنا','Write your code attempt here')}<textarea class="pro-notes cosmic-solution" id="proLessonSolution" rows="7" dir="auto" placeholder="${tr('اكتب الكود الذي حاولت بناءه. لا بأس إن لم يكتمل؛ المهم أن تشرح فكرتك وتراجعها.','Write the code you tried to build. It does not need to be finished; explain your idea and review it.')}"></textarea></label><div class="cosmic-self-review"><b>${tr('محطة التأكد من الفهم','UNDERSTANDING CHECKPOINT')}</b><p>${tr('علّم على كل عبارة بعد أن تنفذها فعلاً. هذا تقييم ذاتي، وليس فحصاً آلياً لصحة الكود.','Tick each item only after you have actually done it. This is a self-review, not an automatic code correctness test.')}</p>${reviewItems.map(([id,label])=>`<label><input type="checkbox" data-review="${id}" ${(Array.isArray(state.reviewed[lessonKey(c.id,state.lesson)])&&state.reviewed[lessonKey(c.id,state.lesson)].includes(id))?'checked':''}><span>${isEnglish()?({explain:'I can explain the idea in my own words.',predict:'I predicted the example output and explained why.',modify:'I wrote a change myself and understood its effect.'}[id]):label}</span></label>`).join('')}</div><p class="cosmic-save-hint">${tr('يُحفظ ما تكتبه على هذا الجهاز فقط. لن يرفع الموقع الحلول إلى خادم.','Your writing is saved on this device only. It is not uploaded to a server.')}</p></div><div class="pro-quiz"><div class="pro-quiz-title"><span>?</span><div><h3>${tr('اختبر فهمك','Check your understanding')}</h3><small>${tr('أجب لتتأكد من فهم المفهوم قبل اعتماد الدرس.','Answer to check your understanding before completing the lesson.')}</small></div></div><p>${isEnglish()?topic.quiz[1]:topic.quiz[0]}</p><div class="pro-quiz-choices">${quizOrder.map((originalIndex,displayIndex)=>`<button class="pro-quiz-option" data-choice="${originalIndex}"><b>${String.fromCharCode(65+displayIndex)}</b><span>${esc(quizChoices[originalIndex])}</span></button>`).join('')}</div><div class="pro-quiz-feedback" id="proQuizFeedback"></div><button class="pro-check-answer" id="proCheckAnswer">${tr('تحقق من الإجابة','Check answer')}</button></div><div class="pro-lesson-footer"><button class="pro-prev" id="proPrev" ${state.lesson===0?'disabled':''}>${tr('الدرس السابق','Previous lesson')}</button><div><button class="pro-complete" id="proComplete" ${(passed&&practiceReady())||done?'':'disabled'}>${done?tr('✓ تم إكمال الدرس','✓ Lesson completed'):tr('اعتماد الدرس كمكتمل','Mark lesson complete')}</button><button class="pro-next" id="proNext">${state.lesson===topics.length-1?tr('عرض المشاريع','View projects'):tr('الدرس التالي','Next lesson')} ←</button></div></div>`;
+    const solutionEl = $('proLessonSolution');
+    if (solutionEl) solutionEl.value = state.solutions?.[lessonKey(c.id,state.lesson)] || '';
     const noteEl = $('proLessonNotes');
     if (noteEl) noteEl.value = state.notes?.[`${c.id}_${state.lesson}`] || '';
     if (passed) showQuizFeedback(true, true);
@@ -448,12 +544,12 @@ function lessonExplanation(c, topic) {
     feedback.textContent = correct
       ? `${tr('إجابة صحيحة.','Correct.')} ${isEnglish()?topic.why[1]:topic.why[0]}`
       : tr('ليست الإجابة الصحيحة. اقرأ الشرح وحاول مرة أخرى.','That is not correct. Review the lesson and try again.');
-    if (correct) { const practiced = Array.isArray(state.practiced[state.language]) && state.practiced[state.language].includes(state.lesson); $('proComplete').disabled = !practiced; }
+    if (correct) { $('proComplete').disabled = !practiceReady(); }
   }
   function completeCurrent() {
     const c = langNow();
     if (!passedFor(c.id).includes(state.lesson)) return;
-    if (!Array.isArray(state.practiced[c.id]) || !state.practiced[c.id].includes(state.lesson)) return;
+    if (!practiceReady()) return;
     const list = completedFor(c.id);
     if (!list.includes(state.lesson)) list.push(state.lesson);
     state.completed[c.id] = list;
@@ -473,13 +569,27 @@ function lessonExplanation(c, topic) {
     $('proLessonsTab').classList.toggle('hidden',name!=='lessons');
     $('proProjectsTab').classList.toggle('hidden',name!=='projects');
     $('proGlossaryTab').classList.toggle('hidden',name!=='glossary');
+    $('proRoadmapTab').classList.toggle('hidden',name!=='roadmap');
     if(name==='projects') renderProjects();
     if(name==='glossary') renderGlossary();
+    if(name==='roadmap') renderRoadmap();
   }
   function renderProjects() {
     const c = langNow(); const list = projects[c.id] || defaultProjects;
     $('proProjects').innerHTML = `<div class="pro-extra-heading"><div><span class="section-kicker">${tr('من الفكرة إلى برنامج يعمل','FROM IDEA TO WORKING SOFTWARE')}</span><h2>${tr('مشاريع تبني بها خبرتك','Projects that build your skills')}</h2><p>${tr('لا تنسخ الحل النهائي. قسّم المشروع إلى خطوات، واكتب كل جزء بنفسك، ثم اختبره.','Do not copy a finished solution. Break the project into steps, write each part yourself, then test it.')}</p></div></div><div class="pro-project-grid">${list.map((p,i)=>{const id=`${c.id}_${i}`,checked=Array.isArray(state.projects[id])?state.projects[id]:[];const steps=[tr('اكتب المتطلبات وحدد المدخلات والمخرجات.','Write requirements and identify inputs and outputs.'),tr('قسّم العمل إلى وظائف أو وحدات صغيرة.','Break the work into small functions or modules.'),tr('اكتب النسخة الأولى وشغّلها.','Write the first version and run it.'),tr('اختبر الحالات العادية والحدية وأصلح الأخطاء.','Test normal and edge cases, then fix bugs.')];return `<article class="pro-project-card"><div class="pro-project-top"><span>${tr(p[0]==='مبتدئ'?'مبتدئ':p[0]==='متوسط'?'متوسط':'متقدم',p[0]==='مبتدئ'?'Beginner':p[0]==='متوسط'?'Intermediate':'Advanced')}</span><b>${i+1}/3</b></div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p><div class="pro-project-steps">${steps.map((step,j)=>`<label><input type="checkbox" data-project="${id}" data-step="${j}" ${checked.includes(j)?'checked':''}><span>${step}</span></label>`).join('')}</div><div class="pro-project-progress"><i style="width:${checked.length/steps.length*100}%"></i></div><small>${checked.length}/4 ${tr('خطوات مكتملة','steps complete')}</small></article>`;}).join('')}</div><div class="pro-project-advice">${tr('نصيحة: اكتب وصف المشروع بنفسك في ملف README، وأضف لقطات شاشة أو أمثلة تشغيل. المشروع الجيد يشرح المشكلة والحل وطريقة التجربة.','Tip: Write your own README, add screenshots or run examples, and explain the problem, solution, and how to try it.')}</div>`;
   }
+  function renderRoadmap() {
+    const stations = [
+      ['🚀','المحطة 01','التفكير الحاسوبي','حل المشكلة قبل كتابة الكود: افهم المطلوب، قسّمه، حدّد المدخلات والمخرجات، ثم اكتب خطوات الحل.','لا تبدأ بالسطر الأول من الكود. ابدأ بسؤال: ما المشكلة التي أحاول حلها؟','python'],
+      ['🛰️','المحطة 02','قواعد اللغة والبيانات','تعلّم كيف تكتب التعليمة، وتخزّن قيمة، وتختار النوع المناسب، وتقرأ البيانات وتعرضها.','اسم واضح ونوع مناسب يجعلان الكود أسهل في القراءة والتصحيح.','javascript'],
+      ['🌌','المحطة 03','التحكم في سير البرنامج','استخدم الشروط لاتخاذ القرار، والحلقات لتكرار العمل، وتعلّم كيف تتجنب الحلقات غير المنتهية.','ارسم مسار التنفيذ على ورقة قبل أن تجرب الحالات المعقدة.','python'],
+      ['🧬','المحطة 04','الدوال وهياكل البيانات','قسّم الحل إلى وظائف صغيرة، واجمع القيم داخل قوائم أو خرائط أو هياكل مناسبة للغة.','كل دالة جيدة لها مسؤولية مفهومة ومدخلات ومخرجات واضحة.','java'],
+      ['🔭','المحطة 05','هندسة البرمجيات والاختبار','تعلم تقسيم الملفات، قراءة الأخطاء، اختبار الحالات الطبيعية والحدية، وتوثيق ما بنيته.','المبرمج المحترف لا يكتفي بأن يعمل البرنامج مرة؛ يتأكد من سلوكه في حالات مختلفة.','cpp'],
+      ['🪐','المحطة 06','بناء مشروع ونشره','حوّل المعرفة إلى مشروع قابل للاستخدام، نظّم مستودع Git، اكتب README، وانشر نسخة يمكن للآخرين تجربتها.','اختر مشروعاً صغيراً ينهيه المستخدم، ثم وسّعه تدريجياً.','javascript']
+    ];
+    $('proRoadmap').innerHTML = `<div class="cosmic-roadmap-head"><span class="section-kicker">THE FLIGHT PLAN · 0 → BUILDER</span><h2>${tr('خارطة رحلتك من الصفر إلى بناء المشاريع','Your route from zero to building projects')}</h2><p>${tr('البرمجة ليست حفظ 23 لغة. إنها طريقة تفكير ثم أدوات مختلفة. اتبع هذه المحطات بالترتيب، واختر لغة واحدة كبداية.','Programming is not memorizing 23 languages. It is a way of thinking, then different tools. Follow these stations in order and choose one language to begin.')}</p></div><div class="cosmic-roadmap-grid">${stations.map((st,i)=>`<article class="cosmic-station"><div class="cosmic-station-top"><span>${st[0]}</span><small>${st[1]}</small></div><h3>${st[2]}</h3><p>${st[3]}</p><div class="cosmic-station-note">${st[4]}</div><button data-roadmap-course="${st[5]}">${tr('افتح المسار المقترح','Open suggested path')} <b>↗</b></button></article>`).join('')}</div><div class="cosmic-roadmap-footer"><b>✦ ${tr('قاعدة الأكاديمية','ACADEMY RULE')}</b><p>${tr('أنهِ المفهوم، اكتب محاولتك، راجعها، ثم اختبر فهمك. لا توجد شهادة سريعة أو وعد بالاحتراف بمجرد إنهاء الدروس؛ المهارة تأتي من التدريب والمشاريع والتغذية الراجعة.','Understand the concept, write your attempt, review it, then test your knowledge. There is no instant certificate or promise of mastery just for finishing lessons; skill comes from practice, projects, and feedback.')}</p></div>`;
+  }
+
   function renderGlossary() {
     $('proGlossary').innerHTML = `<div class="pro-extra-heading"><div><span class="section-kicker">${tr('مصطلحات ستقابلها دائماً','TERMS YOU WILL SEE OFTEN')}</span><h2>${tr('قاموس البرمجة','Programming glossary')}</h2><p>${tr('احفظ المعنى من خلال استخدام المصطلح في درس ومشروع، لا بمجرد حفظ ترجمته.','Learn terms by using them in lessons and projects, not by memorizing translations alone.')}</p></div></div><div class="pro-glossary-grid">${glossary.map(g=>`<article><b>${g[0]}</b><strong>${isEnglish()?g[0]:g[1]}</strong><p>${isEnglish()?g[0]+': a core programming term.':g[2]}</p></article>`).join('')}</div>`;
   }
@@ -495,6 +605,7 @@ function lessonExplanation(c, topic) {
     $('proLanguageList').addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)selectCourse(b.dataset.course);});
     $('proLessonList').addEventListener('click',e=>{const b=e.target.closest('[data-lesson-index]');if(b)selectLesson(Number(b.dataset.lessonIndex));});
     $('proTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)switchTab(b.dataset.tab);});
+    $('proRoadmapTab').addEventListener('click',e=>{const b=e.target.closest('[data-roadmap-course]');if(!b)return;selectCourse(b.dataset.roadmapCourse);switchTab('lessons');document.getElementById('proCourseHeader')?.scrollIntoView({behavior:'smooth',block:'start'});});
     $('proLessonDetail').addEventListener('click',e=>{
       const choice=e.target.closest('[data-choice]');
       if(choice){document.querySelectorAll('.pro-quiz-option').forEach(b=>b.classList.toggle('chosen',b===choice));return;}
@@ -505,8 +616,14 @@ function lessonExplanation(c, topic) {
       if(e.target.closest('#proPrev')){selectLesson(Math.max(0,state.lesson-1));return;}
       if(e.target.closest('#proNext')){if(state.lesson===topics.length-1){switchTab('projects');$('proProjectsTab').scrollIntoView({behavior:'smooth',block:'start'});}else selectLesson(state.lesson+1);return;}
     });
-    $('proLessonDetail').addEventListener('input',e=>{if(e.target.id==='proLessonNotes'){state.notes=state.notes||{};state.notes[`${state.language}_${state.lesson}`]=e.target.value;save();}});
-    $('proLessonDetail').addEventListener('change',e=>{if(e.target.id==='proAttempted'){const list=Array.isArray(state.practiced[state.language])?state.practiced[state.language]:[];state.practiced[state.language]=e.target.checked?[...new Set([...list,state.lesson])]:list.filter(x=>x!==state.lesson);save();const passed=passedFor(state.language).includes(state.lesson);$('proComplete').disabled=!(passed&&e.target.checked);}});
+    $('proLessonDetail').addEventListener('input',e=>{
+      if(e.target.id==='proLessonNotes'){state.notes=state.notes||{};state.notes[`${state.language}_${state.lesson}`]=e.target.value;save();}
+      if(e.target.id==='proLessonSolution'){state.solutions=state.solutions||{};state.solutions[lessonKey(state.language,state.lesson)]=e.target.value;save();const passed=passedFor(state.language).includes(state.lesson);$('proComplete').disabled=!(passed&&practiceReady());}
+    });
+    $('proLessonDetail').addEventListener('change',e=>{
+      const review=e.target.closest('[data-review]');
+      if(review){const key=lessonKey(state.language,state.lesson);const list=Array.isArray(state.reviewed[key])?state.reviewed[key]:[];state.reviewed[key]=review.checked?[...new Set([...list,review.dataset.review])]:list.filter(x=>x!==review.dataset.review);save();const passed=passedFor(state.language).includes(state.lesson);$('proComplete').disabled=!(passed&&practiceReady());}
+    });
     $('proProjectsTab').addEventListener('change',e=>{const box=e.target.closest('[data-project]');if(!box)return;const id=box.dataset.project;const step=Number(box.dataset.step);const list=Array.isArray(state.projects[id])?state.projects[id]:[];state.projects[id]=box.checked?[...new Set([...list,step])]:list.filter(x=>x!==step);save();renderProjects();});
   }
   const observer = new MutationObserver(()=>{if(root.querySelector('.pro-academy')){const currentTab=document.querySelector('#proTabs button.active')?.dataset.tab||'lessons';shell();renderAll();switchTab(currentTab);}});

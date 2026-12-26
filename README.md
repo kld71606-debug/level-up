@@ -1,62 +1,69 @@
-# LEVEL UP — Programming Academy
+# LEVEL UP COSMOS — اختَر عالَمك وتعلّم بطريقتك
 
-LEVEL UP is a responsive Arabic/English programming learning platform. It includes **23 learning paths** with a structured 12-lesson curriculum per path, language-specific explanations and examples, knowledge checks, project roadmaps, a programming glossary, and browser-local progress tracking.
+LEVEL UP COSMOS هي أكاديمية تعلم رقمية بواجهة فضائية. لا تفرض على المتعلم مجالاً محدداً: يستطيع اختيار المجال الذي يهمه، ثم اختيار دورة مستقلة والبدء من مستواه.
 
-## Included learning paths
+## ماذا تضم النسخة؟
 
-Python, JavaScript, Java, C, C++, C#, Go, Rust, Swift, Kotlin, PHP, Ruby, TypeScript, SQL, R, MATLAB, Dart, Scala, Haskell, Lua, Assembly, COBOL, and Fortran.
+- **19 مجالاً** موزعة على التقنية والمواد الدراسية والإبداع ومهارات الحياة.
+- **43 مساراً ودورة** عند احتساب 23 مساراً في أكاديمية البرمجة.
+- **376 درساً في الإجمالي**: 276 درساً ضمن 23 مساراً برمجياً (12 درساً لكل مسار)، و100 درس في المجالات الأخرى.
+- واجهة عربية وإنجليزية قابلة للتبديل.
+- بحث داخل المجالات والدورات، وتصنيف حسب المجال.
+- دروس تتضمن هدفاً وشرحاً ومثالاً وتحدياً واختبار فهم.
+- يتطلب إكمال الدرس إجابة صحيحة على الاختبار وتأكيد تجربة التحدي.
+- حفظ التقدم محلياً في المتصفح.
 
-## Learning structure
+## المجالات المتاحة
 
-Each learning path follows the same educational progression, adapted to the language:
+1. البرمجة — تفتح أكاديمية البرمجة التي تضم 23 لغة وتقنية.
+2. اللغة الإنجليزية — الإنجليزية من الصفر والإنجليزية التقنية.
+3. الرياضيات — الكسور والجبر.
+4. العلوم — مهارات التفكير العلمي والاستقصاء.
+5. التصميم وتجربة المستخدم.
+6. الذكاء الاصطناعي والبيانات.
+7. السلامة الرقمية والخصوصية.
+8. تصميم الألعاب.
+9. صناعة الفيديو.
+10. الكتابة والتواصل.
+11. ريادة الأعمال.
+12. مهارات التعلم وتنظيم الوقت.
+13. الإلكترونيات والروبوتات.
+14. التاريخ والحضارات.
+15. الجغرافيا والبيئة.
+16. الثقافة المالية.
+17. التفكير النقدي والمنطق.
+18. الفنون والرسم.
+19. الثقافة الإعلامية.
 
-1. Runtime, setup, and first program
-2. Syntax and comments
-3. Variables and data types
-4. Input and output
-5. Operators and expressions
-6. Conditions and decisions
-7. Loops and repetition
-8. Functions and decomposition
-9. Collections and data structures
-10. Modules, packages, and libraries
-11. Errors and debugging
-12. Testing and project planning
+## تشغيل المشروع في VS Code
 
-Lessons include a learning objective, concept explanation, language-specific note, real syntax example, a task to complete yourself, and a knowledge-check question. A lesson can be marked complete after answering its quiz correctly and confirming that you attempted its exercise. Projects have checklists saved locally.
+1. فك ضغط المشروع.
+2. افتح مجلد `level-up-cosmos` في Visual Studio Code.
+3. افتح `index.html` باستخدام إضافة Live Server.
+4. تفتح صفحة **استكشف المجالات** تلقائياً؛ اختر المجال الذي تريده من البداية.
+5. اختَر المجال الذي تريده، ثم اختر دورة داخله. لا يوجد مجال إجباري.
 
-## Run locally in VS Code
+لا يتطلب المشروع `npm install` أو عملية build.
 
-1. Extract the ZIP file.
-2. Open the `level-up` folder in Visual Studio Code.
-3. Open `index.html` using the Live Server extension.
-4. Select **أكاديمية البرمجة / Programming Academy** from the sidebar.
+## ملفات المشروع
 
-No `npm install` or build process is required.
+- `index.html` — هيكل التطبيق والتنقل.
+- `styles.css` — التنسيق الأساسي للوحة التحكم.
+- `cosmos.css` — الهوية الفضائية.
+- `universe.css` — تصميم تجربة استكشاف المجالات والدورات.
+- `universe-content.js` — محتوى المجالات والدروس والاختبارات.
+- `universe.js` — محرك اختيار المجالات والتنقل والتقدم.
+- `app.js` — لوحة التحكم والمهام والنقاط واللغة.
+- `academy-pro.css` و`academy-pro.js` — أكاديمية البرمجة ذات المسارات الـ23.
 
-## Important: where code runs
+## النشر على GitHub Pages
 
-The main focus of this edition is teaching, not an in-browser compiler. Code examples are language-specific and intended to be read and run in the appropriate environment. Install the relevant toolchain for each language: Python, Node.js for JavaScript, JDK for Java, GCC/Clang for C/C++, .NET for C#, Go, Rust, Xcode/Swift, Android Studio/Kotlin, PHP, Ruby, TypeScript compiler or a web build tool, SQLite/PostgreSQL for SQL, R/RStudio, MATLAB or Octave where compatible, Dart/Flutter, Scala CLI or sbt, GHC for Haskell, Lua or Roblox Studio for Luau, NASM plus a matching x86-64 environment for the Assembly examples, GnuCOBOL, or gfortran.
+ارفع **كل الملفات الموجودة في هذا المجلد** إلى جذر مستودع GitHub نفسه، مع الحفاظ على أسماء الملفات. ثم افتح **Settings → Pages** واختر **Deploy from a branch**، والفرع `main` والمجلد `/(root)`.
 
-Some examples are teaching fragments rather than complete applications and are labelled by the language/runtime they assume. Assembly examples specifically target NASM x86-64 on Linux. Lua examples are standard Lua; Roblox uses Luau and Roblox APIs. SQL syntax may vary slightly between database products.
+## ملاحظات عن التقدم
 
-## Publish with GitHub Pages
+يُحفظ تقدم الدروس في `localStorage` على المتصفح والجهاز الحاليين؛ لا تتم مزامنته تلقائياً بين الأجهزة، ولا توجد حسابات مستخدمين أو قاعدة بيانات في هذه النسخة. لذلك يجب عدم إدخال كلمات مرور أو مفاتيح API أو بيانات خاصة.
 
-1. Create a **Public** repository on GitHub.
-2. Upload all files in this folder to the repository root: `index.html`, `styles.css`, `app.js`, `academy-pro.css`, `academy-pro.js`, and `README.md`.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then save.
-6. The site will appear at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+## ملاحظة تعليمية
 
-## Progress and privacy
-
-Lesson completion, quiz passes, project checklists, and lesson notes are stored in `localStorage` in the current browser. They are not uploaded to a server and do not automatically sync between devices. Do not enter passwords, API keys, or other secrets in lesson notes.
-
-## Project files
-
-- `index.html` — app structure and navigation
-- `styles.css` — main dashboard styling
-- `app.js` — dashboard tasks, XP, achievements, and language toggle
-- `academy-pro.css` — advanced academy styling
-- `academy-pro.js` — 23 curricula, lessons, quizzes, projects, glossary, and progress tracking
+هذه نسخة تعليمية تأسيسية ومتدرجة. الأمثلة تساعد على فهم المفاهيم، لكن إتقان أي مجال يحتاج إلى ممارسة ومشاريع ومراجع إضافية. لا تدّعي الأكاديمية أن إكمال الدروس وحده يجعل المتعلم محترفاً.
