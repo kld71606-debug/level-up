@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="LEVEL UP — تعلّم البرمجة خطوة بخطوة عبر 23 مساراً تعليمياً.">
+  <title>LEVEL UP — أكاديمية البرمجة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="academy-pro.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="LEVEL UP home">
+        <span class="brand-mark"><span>↗</span></span>
+        <span class="brand-name">LEVEL<span>UP</span><small>YOUR NEXT CHAPTER</small></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar" id="avatarInitial">L</div>
+        <div class="profile-copy"><strong id="sidebarName">لاعب جديد</strong><span id="sidebarLevel">المستوى 1 · مبتدئ</span></div>
+        <span class="online-dot"></span>
+      </div>
+      <div class="nav-label" data-i18n="workspace">مساحة العمل</div>
+      <nav class="nav-list" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="overview">نظرة عامة</span><kbd>01</kbd></button>
+        <button class="nav-item" data-view="learn"><span class="nav-icon">⌘</span><span data-i18n="learn">أكاديمية البرمجة</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="skills"><span class="nav-icon">◇</span><span data-i18n="mySkills">مهاراتي</span><kbd>03</kbd></button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span><span data-i18n="tasks">المهام</span><kbd>04</kbd></button>
+        <button class="nav-item" data-view="achievements"><span class="nav-icon">♛</span><span data-i18n="achievements">الإنجازات</span><kbd>05</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><div class="tip-spark">✦</div><strong data-i18n="smallSteps">خطوات صغيرة، نتائج كبيرة.</strong><p data-i18n="tipText">استمر اليوم، واشكر نفسك غدًا.</p></div>
+        <button class="nav-item settings-link" id="settingsBtn"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
+        <div class="sidebar-footer">LEVEL UP <span>•</span> V3.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuBtn" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumbs"><span data-i18n="workspace">مساحة العمل</span><b>/</b><strong id="crumbTitle" data-i18n="overview">نظرة عامة</strong></div>
+        <div class="top-actions">
+          <div class="today-pill"><span class="live-dot"></span><span id="todayText">اليوم</span></div>
+          <button class="language-button" id="languageBtn" aria-label="Change language">EN</button>
+          <button class="icon-button" id="resetBtn" title="إعادة ضبط التقدم" aria-label="إعادة ضبط التقدم">↻</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourJourney">رحلتك تبدأ من هنا</span></div><h1><span data-i18n="welcome">أهلاً بعودتك،</span> <span class="gradient-text" id="welcomeName">البطل</span> <span class="wave">✦</span></h1><p class="subtitle" data-i18n="welcomeSub">كل إنجاز صغير يقرّبك من النسخة التي تطمح إليها.</p></div>
+          <button class="primary-button" id="addTaskTop"><span>＋</span><span data-i18n="addTask">أضف مهمة</span></button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-orb orb-a"></div><div class="hero-orb orb-b"></div><div class="hero-grid"></div>
+          <div class="hero-content">
+            <div class="hero-topline"><span class="season-tag"><span>✦</span> <span data-i18n="yourProgress">تقدمك الحالي</span></span><span class="rank-label" id="rankLabel">ROOKIE / I</span></div>
+            <div class="hero-main">
+              <div class="level-copy"><span class="muted-uppercase" data-i18n="currentLevel">مستواك الحالي</span><div class="level-number"><span data-i18n="level">مستوى</span> <strong id="levelNumber">01</strong></div><p id="levelDescription" data-i18n="rookie">بداية رائعة. واصل التقدم!</p></div>
+              <div class="level-emblem"><div class="emblem-ring"><div class="emblem-inner"><span>✦</span><b id="emblemLevel">01</b></div></div><span data-i18n="rookieRank">مبتدئ</span></div>
+            </div>
+            <div class="xp-area"><div class="xp-labels"><span><b id="xpCurrent">0</b> XP <span data-i18n="earned">مكتسبة</span></span><span id="xpRemaining">100 XP للمستوى التالي</span></div><div class="progress-track"><div class="progress-fill" id="xpProgress" style="width:0%"></div><span class="progress-glint"></span></div></div>
+            <div class="hero-bottom"><span><i class="spark-dot"></i><span data-i18n="keepGoing">أنت على الطريق الصحيح</span></span><span id="totalXpSmall">0 TOTAL XP</span></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">✧</div><div class="stat-info"><span data-i18n="totalXp">إجمالي النقاط</span><strong id="statXp">0 <small>XP</small></strong><em data-i18n="yourHardWork">ثمرة مجهودك</em></div><div class="stat-decoration">✦</div></article>
+          <article class="stat-card"><div class="stat-icon blue">✓</div><div class="stat-info"><span data-i18n="completedTasks">مهام مكتملة</span><strong id="statTasks">0</strong><em data-i18n="oneStep">خطوة للأمام</em></div><div class="stat-decoration">↗</div></article>
+          <article class="stat-card"><div class="stat-icon orange">◇</div><div class="stat-info"><span data-i18n="activeSkills">مهارات نشطة</span><strong id="statSkills">0</strong><em data-i18n="buildYourself">ابنِ مستقبلك</em></div><div class="stat-decoration">✧</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><div class="section-kicker" data-i18n="makeProgress">اصنع تقدمك</div><h2 data-i18n="todaysMissions">مهامك القادمة</h2></div><button class="text-link" data-go="tasks"><span data-i18n="viewAll">عرض الكل</span> <b>←</b></button></div>
+            <div id="dashboardTasks" class="task-list"></div>
+            <div class="empty-state hidden" id="emptyDashboard"><div class="empty-icon">✦</div><strong data-i18n="noTasks">لا توجد مهام بعد</strong><p data-i18n="noTasksSub">أضف أول مهمة وابدأ رحلتك.</p><button class="outline-button" id="emptyAddTask" data-i18n="addFirstTask">أضف أول مهمة</button></div>
+          </section>
+          <section class="panel focus-panel">
+            <div class="panel-heading"><div><div class="section-kicker" data-i18n="yourFocus">تركيزك</div><h2 data-i18n="skillJourney">رحلة المهارات</h2></div><span class="panel-count" id="skillCount">0 / 6</span></div>
+            <div id="dashboardSkills" class="skill-list"></div>
+            <button class="add-skill-row" data-go="skills"><span>＋</span><span data-i18n="exploreSkills">استكشف المهارات</span><b>←</b></button>
+          </section>
+        </div>
+        <footer class="main-footer"><span>© 2026 LEVEL UP</span><span data-i18n="footerQuote">اصنع نسختك القادمة، خطوة بخطوة.</span></footer>
+      </section>
+
+      <section class="view academy-view" id="learnView">
+        <div class="page-heading academy-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-academy="eyebrow">LEARN BY BUILDING</span></div><h1 data-academy="title">أكاديمية البرمجة</h1><p class="subtitle" data-academy="subtitle">تعلّم المفاهيم، اكتب الكود بنفسك، اختبر فهمك، ثم ابنِ مشاريع حقيقية.</p></div>
+          <div class="academy-level-pill"><span>✦</span><span data-academy="pathLabel">مسار تعلّمك</span><strong id="academyProgressText">0 / 0</strong></div>
+        </div>
+        <div class="academy-hero">
+          <div class="academy-hero-glow"></div>
+          <div class="academy-hero-copy"><span class="academy-kicker" data-academy="heroKicker">من أول سطر إلى أول مشروع</span><h2 data-academy="heroTitle">لا تحفظ الكود فقط. افهم كيف تفكّر كمبرمج.</h2><p data-academy="heroText">ابدأ بلغة واحدة، تعلّم الأساسيات بالترتيب، نفّذ التمارين، ولا تنتقل قبل أن تفهم السبب وراء كل سطر.</p></div>
+          <div class="academy-hero-stats"><div><strong id="academyLessonCount">0</strong><span data-academy="completedLessons">دروس مكتملة</span></div><div><strong id="academyLanguageCount">20</strong><span data-academy="availablePaths">مساراً متاحاً</span></div><div><strong id="academyStreak">0%</strong><span data-academy="overallProgress">نسبة التقدم</span></div></div>
+        </div>
+        <div class="academy-layout">
+          <aside class="language-panel panel">
+            <div class="language-panel-head"><div><span class="section-kicker" data-academy="catalogLabel">اختر مسارك</span><h2 data-academy="languagesTitle">لغات وتقنيات</h2></div><span class="panel-count" id="languageResultCount">20</span></div>
+            <label class="language-search"><span>⌕</span><input id="languageSearch" type="search" placeholder="ابحث عن لغة..." data-academy-placeholder="searchPlaceholder"><kbd>⌘ K</kbd></label>
+            <div class="language-filters" id="languageFilters"><button class="language-filter active" data-category="all" data-academy="filterAll">الكل</button><button class="language-filter" data-category="web" data-academy="filterWeb">الويب</button><button class="language-filter" data-category="general" data-academy="filterGeneral">عام</button><button class="language-filter" data-category="data" data-academy="filterData">بيانات</button><button class="language-filter" data-category="game" data-academy="filterGame">ألعاب</button></div>
+            <div class="language-list" id="languageList"></div>
+            <div class="language-note"><span>ⓘ</span><p data-academy="catalogNote">المكتبة تضم لغات برمجة وتقنيات أساسية. لكل واحدة استخدام مختلف؛ ليس مطلوباً أن تتعلمها كلها دفعة واحدة.</p></div>
+          </aside>
+          <div class="course-area">
+            <div class="course-overview panel" id="courseOverview"></div>
+            <div class="course-body">
+              <section class="lesson-panel panel">
+                <div class="lesson-panel-head"><div><span class="section-kicker" data-academy="curriculumLabel">خطة التعلّم</span><h2 data-academy="curriculumTitle">دروس المسار</h2></div><span class="panel-count" id="courseLessonCount">7 دروس</span></div>
+                <div class="lesson-list" id="lessonList"></div>
+              </section>
+              <section class="lesson-detail panel" id="lessonDetail"></section>
+            </div>
+            <section class="playground panel" id="playgroundPanel">
+              <div class="playground-head"><div><span class="section-kicker" data-academy="practiceLabel">تعلّم بالممارسة</span><h2 data-academy="playgroundTitle">مختبر الكود</h2><p data-academy="playgroundSubtitle">عدّل المثال بنفسك ثم شغّله. التجربة والخطأ جزء من التعلّم.</p></div><span class="playground-badge"><i></i><span data-academy="localBadge">تجربة داخل المتصفح</span></span></div>
+              <div class="editor-toolbar"><div class="editor-file"><span>●</span><strong id="editorFilename">main.py</strong><small id="editorLanguageLabel">Python</small></div><div class="editor-actions"><button class="editor-button secondary" id="resetEditorBtn" data-academy="resetCode">إعادة المثال</button><button class="editor-button run-button" id="runCodeBtn"><span>▶</span><span data-academy="runCode">تشغيل الكود</span></button></div></div>
+              <textarea id="codeEditor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor" dir="ltr"></textarea>
+              <div class="output-heading"><span data-academy="outputLabel">النتيجة</span><button id="clearOutputBtn" data-academy="clearOutput">مسح</button></div>
+              <div class="code-output" id="codeOutput" role="status" aria-live="polite"><span class="output-placeholder" data-academy="outputPlaceholder">اضغط «تشغيل الكود» لمشاهدة النتيجة هنا.</span></div>
+              <div class="runner-note" id="runnerNote"></div>
+            </section>
+          </div>
+        </div>
+        <div class="academy-disclaimer"><span>ⓘ</span><p data-academy="disclaimer">يمكن تشغيل JavaScript وPython وبعض أمثلة HTML/CSS مباشرةً هنا. لغات مثل C++ وJava وC# تحتاج مترجماً أو بيئة تشغيل؛ ستتعلم مفاهيمها وأمثلتها هنا، ثم تشغّلها في بيئتها المخصصة.</p></div>
+      </section>
+
+      <section class="view" id="skillsView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="levelUpYourself">طوّر نفسك</span></div><h1 data-i18n="mySkills">مهاراتي</h1><p class="subtitle" data-i18n="skillsSub">اختر مسارك، وابدأ ببناء مهارة جديدة.</p></div><div class="heading-count" id="skillsHeadingCount">0 مهارات</div></div>
+        <div class="skills-intro"><div><span class="intro-icon">✧</span><div><strong data-i18n="chooseYourPath">كل مهارة تبدأ بقرار.</strong><p data-i18n="choosePathSub">أضف المهارات التي تريد تطويرها وتابع تقدمك فيها.</p></div></div><span class="intro-glow">LEVEL UP</span></div>
+        <div class="skill-catalog" id="skillCatalog"></div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="oneTaskAtTime">مهمة تلو الأخرى</span></div><h1 data-i18n="tasksTitle">قائمة المهام</h1><p class="subtitle" data-i18n="tasksSub">حوّل أهدافك إلى خطوات واضحة وقابلة للإنجاز.</p></div><button class="primary-button" id="addTaskPage"><span>＋</span><span data-i18n="newTask">مهمة جديدة</span></button></div>
+        <div class="task-summary"><div><span data-i18n="allTasks">كل المهام</span><strong id="allTasksCount">0</strong></div><div><span data-i18n="doneTasks">مكتملة</span><strong id="doneTasksCount">0</strong></div><div><span data-i18n="remainingTasks">متبقية</span><strong id="remainingTasksCount">0</strong></div><div class="summary-progress"><span data-i18n="completionRate">نسبة الإنجاز</span><strong id="completionRate">0%</strong><div class="mini-track"><i id="completionBar"></i></div></div></div>
+        <div class="task-toolbar"><div class="filter-tabs" id="taskFilters"><button class="filter-tab active" data-filter="all" data-i18n="all">الكل</button><button class="filter-tab" data-filter="active" data-i18n="inProgress">قيد التنفيذ</button><button class="filter-tab" data-filter="done" data-i18n="completed">مكتملة</button></div><span id="taskCountLabel" class="muted-small">0 مهام</span></div>
+        <div class="panel all-tasks-panel"><div id="allTasksList" class="task-list"></div><div class="empty-state" id="emptyAllTasks"><div class="empty-icon">✓</div><strong data-i18n="taskSpaceEmpty">مساحتك جاهزة للإنجاز</strong><p data-i18n="taskSpaceSub">أضف مهمة بسيطة، وستبدأ أولى نقاطك بالوصول.</p><button class="primary-button" id="emptyAddTask2"><span>＋</span><span data-i18n="addTask">أضف مهمة</span></button></div></div>
+      </section>
+
+      <section class="view" id="achievementsView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="milestones">محطاتك المميزة</span></div><h1 data-i18n="achievements">الإنجازات</h1><p class="subtitle" data-i18n="achievementsSub">كل خطوة تستحق أن تحتفل بها.</p></div><div class="achievement-score"><span>✦</span><strong id="achievementCount">0 / 6</strong><small data-i18n="unlocked">إنجازات مفتوحة</small></div></div>
+        <div class="achievement-banner"><div class="banner-symbol">♛</div><div><span data-i18n="hallOfFame">قاعة الإنجازات</span><h2 data-i18n="everyMilestone">إنجازاتك تحكي قصتك.</h2><p data-i18n="achievementBannerSub">استمر في التعلم، وستمتلئ هذه المساحة بانتصاراتك.</p></div><div class="banner-stars">✦ ✧ ✦</div></div>
+        <div class="achievement-grid" id="achievementGrid"></div>
+      </section>
+
+      <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <form class="modal-card" id="taskForm">
+          <div class="modal-top"><div><span class="section-kicker" data-i18n="newMission">مهمة جديدة</span><h2 id="modalTitle" data-i18n="addYourMission">أضف إنجازك القادم</h2></div><button type="button" class="icon-button close-modal" id="closeModal" aria-label="إغلاق">×</button></div>
+          <label for="taskTitle" data-i18n="taskName">اسم المهمة</label><input id="taskTitle" maxlength="70" required placeholder="مثلاً: تعلم أساسيات JavaScript">
+          <label for="taskSkill" data-i18n="relatedSkill">المهارة المرتبطة</label><select id="taskSkill"></select>
+          <div class="form-hint"><span>✦</span><span data-i18n="taskReward">ستحصل على 25 XP عند إكمال المهمة.</span></div>
+          <div class="modal-actions"><button type="button" class="outline-button" id="cancelModal" data-i18n="cancel">إلغاء</button><button type="submit" class="primary-button"><span data-i18n="createTask">إنشاء المهمة</span><span>←</span></button></div>
+        </form>
+      </div>
+
+      <div class="modal-backdrop hidden" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+        <form class="modal-card compact-modal" id="nameForm"><div class="modal-top"><div><span class="section-kicker">LEVEL UP</span><h2 id="nameTitle" data-i18n="personalize">خلّنا نتعرف عليك</h2></div></div><p class="modal-description" data-i18n="namePrompt">ما الاسم الذي تحب أن يظهر في رحلتك؟</p><input id="playerNameInput" maxlength="20" required placeholder="اسمك"><div class="modal-actions"><button class="primary-button" type="submit" data-i18n="letsGo">لنبدأ الرحلة ←</button></div></form>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="academy-pro.js"></script>
+</body>
+</html>
