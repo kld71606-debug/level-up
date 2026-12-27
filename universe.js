@@ -91,6 +91,8 @@
     return ({technology:t('groupTechnology'),academic:t('groupAcademic'),creative:t('groupCreative'),life:t('groupLife')})[group] || group;
   }
   function matches(field) {
+    const primaryFilter = window.LEVEL_UP_PRIMARY_FILTER || {grade:'',term:'1'};
+    if (primaryFilter.grade && (String(field.grade || '') !== String(primaryFilter.grade) || String(field.term || '') !== String(primaryFilter.term))) return false;
     if (filter !== 'all' && field.group !== filter) return false;
     if (!search) return true;
     const programmingTerms = field.programming ? ['Python','JavaScript','Java','C','C++','C#','Go','Rust','Swift','Kotlin','PHP','Ruby','TypeScript','SQL','R','MATLAB','Dart','Scala','Haskell','Lua','Assembly','COBOL','Fortran'] : [];
