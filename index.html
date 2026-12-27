@@ -99,22 +99,6 @@
           <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-universe="eyebrow">YOUR NEXT FRONTIER</span></div><h1 data-universe="title">اختر المجال الذي يحمّسك</h1><p class="subtitle" data-universe="subtitle">لا يوجد مسار إجباري. اختر ما تريد تعلمه، وابدأ من مستواك.</p></div>
           <div class="universe-choice-pill"><span>✦</span><span data-universe="choiceLabel">اختيارك هو البداية</span></div>
         </div>
-        <section class="primary-grade-picker" aria-label="اختيار الصف والفصل" style="margin:18px 0 24px;padding:20px;border:1px solid rgba(151,117,255,.38);border-radius:20px;background:linear-gradient(120deg,rgba(112,79,220,.16),rgba(55,126,190,.10))">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><strong style="font-size:1.05rem">🎓 أكاديمية المرحلة الابتدائية</strong><span style="color:var(--muted);font-size:.88rem">اختر صفك وفصلك الدراسي</span></div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
-            <label style="display:grid;gap:7px;color:var(--muted)">الصف الدراسي
-              <select id="primaryGradeSelect" style="width:100%;padding:12px;border-radius:12px;background:var(--surface);color:var(--text);border:1px solid var(--border)">
-                <option value="">اختر الصف</option><option value="1">أول ابتدائي</option><option value="2">ثاني ابتدائي</option><option value="4">رابع ابتدائي</option><option value="5">خامس ابتدائي</option><option value="6">سادس ابتدائي</option>
-              </select>
-            </label>
-            <label style="display:grid;gap:7px;color:var(--muted)">الفصل الدراسي
-              <select id="primaryTermSelect" style="width:100%;padding:12px;border-radius:12px;background:var(--surface);color:var(--text);border:1px solid var(--border)">
-                <option value="1">الفصل الدراسي الأول</option><option value="2">الفصل الدراسي الثاني</option>
-              </select>
-            </label>
-          </div>
-          <p id="primaryPickerHint" style="margin:12px 0 0;color:var(--muted);font-size:.88rem">اختر الصف والفصل لعرض المواد الدراسية والكتب المتاحة.</p>
-        </section>
         <div class="grade-six-shortcut" style="margin:18px 0;padding:18px 20px;border:1px solid rgba(151,117,255,.45);border-radius:18px;background:linear-gradient(110deg,rgba(112,79,220,.18),rgba(55,126,190,.12));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
           <div><strong style="display:block;font-size:1.05rem">🎓 مواد الصف السادس الابتدائي</strong><span style="color:var(--muted);font-size:.88rem">الفصل الدراسي الأول · 1448هـ</span></div>
           <button type="button" class="primary-button" id="gradeSixQuickOpen">افتح مواد سادس ابتدائي ←</button>
@@ -210,7 +194,6 @@
   <script src="academy-pro.js"></script>
   <script src="universe-content.js"></script>
   <script src="grade-six.js"></script>
-  <script src="primary-curriculum.js"></script>
   <script src="universe.js"></script>
   <script>
     (() => {
