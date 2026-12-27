@@ -99,6 +99,10 @@
           <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-universe="eyebrow">YOUR NEXT FRONTIER</span></div><h1 data-universe="title">اختر المجال الذي يحمّسك</h1><p class="subtitle" data-universe="subtitle">لا يوجد مسار إجباري. اختر ما تريد تعلمه، وابدأ من مستواك.</p></div>
           <div class="universe-choice-pill"><span>✦</span><span data-universe="choiceLabel">اختيارك هو البداية</span></div>
         </div>
+        <div class="grade-six-shortcut" style="margin:18px 0;padding:18px 20px;border:1px solid rgba(151,117,255,.45);border-radius:18px;background:linear-gradient(110deg,rgba(112,79,220,.18),rgba(55,126,190,.12));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <div><strong style="display:block;font-size:1.05rem">🎓 مواد الصف السادس الابتدائي</strong><span style="color:var(--muted);font-size:.88rem">الفصل الدراسي الأول · 1448هـ</span></div>
+          <button type="button" class="primary-button" id="gradeSixQuickOpen">افتح مواد سادس ابتدائي ←</button>
+        </div>
         <section class="universe-hero">
           <div class="universe-nebula nebula-a"></div><div class="universe-nebula nebula-b"></div>
           <div class="universe-hero-copy"><span class="universe-kicker" data-universe="heroKicker">LEVEL UP · COSMIC LEARNING</span><h2 data-universe="heroTitle">عالَم كامل من المعرفة،<br>وأنت تختار وجهتك.</h2><p data-universe="heroText">برمجة، لغات، علوم، إبداع، وتقنيات. افتح أي مجال، اختر دورة، وتعلّم خطوة بخطوة بدون أن نفرض عليك مساراً واحداً.</p><div class="universe-hero-meta"><span>✦ <b id="universeCategoryCount">19</b> <span data-universe="fieldsLabel">مجالاً</span></span><span>↗ <b id="universeCourseCount">43</b> <span data-universe="coursesLabel">دورة ومساراً</span></span><span>◈ <b id="universeLessonCount">376</b> <span data-universe="lessonLabel">درساً</span></span><span>◷ <span data-universe="selfPaced">تعلّم على راحتك</span></span></div></div>
@@ -191,5 +195,20 @@
   <script src="universe-content.js"></script>
   <script src="grade-six.js"></script>
   <script src="universe.js"></script>
+  <script>
+    (() => {
+      const button = document.getElementById('gradeSixQuickOpen');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const academic = document.querySelector('[data-universe-filter="academic"]');
+        if (academic) academic.click();
+        const search = document.getElementById('universeSearch');
+        if (search) {
+          search.value = 'سادس ابتدائي';
+          search.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
